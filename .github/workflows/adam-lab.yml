@@ -8,7 +8,7 @@ permissions:
 jobs:
   work:
     runs-on: ubuntu-latest
-    timeout-minutes: 210
+    timeout-minutes: 215
     strategy:
       fail-fast: false
       matrix:
