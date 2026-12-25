@@ -1,6 +1,7 @@
 name: Adam lab
 # Temporary: self-play games for the Adam study of khanfarazhusain/chess-courses.
 on:
+  workflow_dispatch:
   push:
     branches: ['adam-lab']
 permissions:
