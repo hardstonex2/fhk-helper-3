@@ -1,0 +1,27 @@
+name: Adam lab
+# Temporary: self-play games for the Adam study of khanfarazhusain/chess-courses.
+on:
+  push:
+    branches: ['adam-lab']
+permissions:
+  contents: read
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: khanfarazhusain/chess-courses
+          ref: claude/project-thread-qioy1x
+      - run: mkdir -p out && OFFSET=1000 bash lab/job.sh ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.shard }}
+          path: out
+          retention-days: 7
